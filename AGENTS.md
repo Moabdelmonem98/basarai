@@ -53,6 +53,12 @@ Python 3.13 (backend), TypeScript 5.x (frontend): Follow standard conventions
 - Feature branches follow `NNN-feature-name` convention (e.g., `002-dockerization`)
 - Always run `/speckit.analyze` after generating tasks to check cross-artifact consistency
 
+### Pull requests and merge approval
+
+- Create a separate branch from the fork's current `master` for every change, including small fixes, configuration, and documentation. Never commit or push directly to `master`.
+- Push the branch to `Moabdelmonem98/basarai` and open a pull request targeting `master` on that fork. Keep follow-up fixes on the same branch and PR.
+- Share the PR link and verification results with Mohamed. Wait for his explicit approval of that PR before merging into `master`. Do not enable auto-merge. Passing checks, automated reviews, and permission to push do not count as merge approval.
+
 ## Supabase
 
 - Remote Supabase only — no local Supabase. Connect via `supabase link --project-ref <ref>`, push migrations with `supabase db push --remote` (CLI 3 targets a local database without the flag)
