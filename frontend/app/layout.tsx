@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Instrument_Serif, Hanken_Grotesk } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
-const display = Instrument_Serif({
-  subsets: ["latin"],
+const display = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+      style: "italic",
+    },
+  ],
   weight: "400",
-  style: ["normal", "italic"],
+  adjustFontFallback: "Times New Roman",
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Hanken_Grotesk({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
 });
